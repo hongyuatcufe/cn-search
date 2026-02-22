@@ -1,0 +1,13 @@
+# local env
+.env
+
+# caches / temp
+.cache/
+*.log
+
+# outputs
+/tmp/
+out/
+
+# macOS
+.DS_Store

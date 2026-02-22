@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "metaso-1": {
+      "description": "Metaso MCP account 1",
+      "baseUrl": "https://metaso.cn/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${METASO_API_KEY_1}"
+      }
+    },
+    "metaso-2": {
+      "description": "Metaso MCP account 2",
+      "baseUrl": "https://metaso.cn/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${METASO_API_KEY_2}"
+      }
+    },
+    "bocha-http": {
+      "description": "Bocha MCP Streamable HTTP",
+      "baseUrl": "https://mcp.bochaai.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BOCHA_API_KEY}"
+      }
+    },
+    "anspire-http": {
+      "description": "Anspire MCP",
+      "baseUrl": "https://plugin.anspire.cn/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ANSPIRE_API_KEY}"
+      }
+    },
+    "jina-http": {
+      "description": "Jina MCP (read_url)",
+      "baseUrl": "https://mcp.jina.ai/v1?include_tools=read_url,search_web,guess_datetime_url",
+      "headers": {
+        "Authorization": "Bearer ${JINA_API_KEY}"
+      }
+    }
+  },
+  "imports": []
+}
