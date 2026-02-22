@@ -35,17 +35,10 @@ mcporter --help
 
 ## 2) Configuration files
 
-### 2.1 Environment template
+> `.env` is **optional**.  
+> If your team already manages fixed JSON configs, you can skip `.env` entirely.
 
-Copy:
-
-```bash
-cp .env.example .env
-```
-
-Then fill your keys and server aliases in `.env`.
-
-### 2.2 Credentials template (for cn-search)
+### 2.1 Option A (recommended for internal fixed deployment): direct JSON config only
 
 Copy and edit:
 
@@ -53,11 +46,30 @@ Copy and edit:
 cp config/cn-search.credentials.example.json config/cn-search.credentials.json
 ```
 
-Then set env for runtime:
+Set runtime path (optional if using default path):
 
 ```bash
 export CN_SEARCH_CRED_PATH=$(pwd)/config/cn-search.credentials.json
 export CN_SEARCH_CACHE_DIR=$(pwd)/.cache/cn-search
+```
+
+### 2.2 Option B (optional): use `.env` as a source of truth
+
+Copy:
+
+```bash
+cp .env.example .env
+```
+
+Then fill your keys/server aliases in `.env`.
+
+**Important:** `.env` values are **not auto-injected** into JSON by current scripts.  
+If you want `.env -> JSON` propagation, render template files explicitly, for example:
+
+```bash
+set -a; source .env; set +a
+envsubst < config/cn-search.credentials.example.json > config/cn-search.credentials.json
+envsubst < config/mcporter.example.json > ~/.mcporter/mcporter.json
 ```
 
 ### 2.3 MCP config template
@@ -68,7 +80,8 @@ Copy and merge into your mcporter config:
 cp config/mcporter.example.json ~/.mcporter/mcporter.json
 ```
 
-> If you already have servers in `~/.mcporter/mcporter.json`, merge manually (do not overwrite blindly).
+> If you already have servers in `~/.mcporter/mcporter.json`, merge manually (do not overwrite blindly).  
+> If your file contains `${VAR}` placeholders, render it first with `envsubst`.
 
 ---
 
