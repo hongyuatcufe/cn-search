@@ -1217,10 +1217,16 @@ async function run() {
   const freshness = args.freshness || inferFreshnessFromQuery(queryText);
   const activeProfile = detectProfile(queryText, args.profile);
 
-  const enabledAccounts = (metasoCfg.accounts || [])
+  const configuredAccounts = (metasoCfg.accounts || [])
     .filter((x) => x && x.enabled !== false)
     .map((x) => x.name)
     .filter(Boolean);
+
+  // Prefer accounts declared in credential JSON.
+  // If absent, fall back to METASO_SERVER_NAMES env aliases.
+  const enabledAccounts = configuredAccounts.length > 0
+    ? configuredAccounts
+    : [...MCP_SERVER_METASO_NAMES];
 
   const metasoOrder = shuffle(enabledAccounts);
   const metasoFallbackAccount = metasoOrder[0] || null;

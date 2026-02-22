@@ -18,7 +18,7 @@ Before using this project, make sure all prerequisites are ready:
 - [ ] `mcporter` CLI installed and usable in PATH
 - [ ] Optional fulltext fallback tool: `crwl` (crawl4ai CLI)
 - [ ] Valid API keys:
-  - Metaso (recommended 2 keys for random+failover)
+  - Metaso (**supports 1 or multiple accounts**; recommended 2 for random+failover)
   - Bocha
   - Anspire
   - Jina (for `read_url` fulltext)
@@ -85,18 +85,25 @@ cp config/mcporter.example.json ~/.mcporter/mcporter.json
 
 ---
 
-## 3) Required MCP server names
+## 3) MCP server names and Metaso account behavior
 
 By default scripts use these aliases:
 
-- `metaso-1`, `metaso-2`
-- `bocha-http`
-- `anspire-http`
-- `jina-http`
+- Metaso: `metaso-1`, `metaso-2`
+- Bocha: `bocha-http`
+- Anspire: `anspire-http`
+- Jina: `jina-http`
 
-You can override by environment variables in `.env`:
+### Metaso behavior (important)
 
-- `METASO_SERVER_NAMES`
+- If `metaso.accounts` has **multiple enabled accounts**, cn-search will:
+  - randomize account order per request
+  - try failover by `maxAttemptsPerRequest`
+- If `metaso.accounts` has **only one enabled account**, cn-search will still work normally (no cross-account failover).
+
+You can override aliases by environment variables in `.env`:
+
+- `METASO_SERVER_NAMES` (fallback aliases when `metaso.accounts` is empty)
 - `BOCHA_SERVER_NAME`
 - `ANSPIRE_SERVER_NAME`
 - `JINA_SERVER_NAME`
