@@ -1,4 +1,4 @@
-# cn-searcher
+# cn-search
 
 China-focused multi-source retrieval pipeline for report writing.
 
@@ -156,7 +156,7 @@ Expected:
 ## 7) Repository layout
 
 ```text
-cn-searcher/
+cn-search/
 ├── SKILL.md
 ├── examples.md
 ├── scripts/
